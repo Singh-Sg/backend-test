@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: smart-task-tracker-backend
+    volumes:
+      - task_data:/app/data
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://user:password@postgres:5432/tasks_db
+    depends_on:
+      - postgres
+
+  # frontend:
+  #   build:
+  #     context: .
+  #     dockerfile: frontend/Dockerfile
+  #   container_name: smart-task-tracker-frontend
+  #   # NOTE: NEXT_PUBLIC_BACKEND_URL is set in the Dockerfile
+  #   # It points to the 'backend' service name within the Docker network
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - backend
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tasks_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  task_data:
+  postgres_data:

@@ -1,0 +1,77 @@
+# -------------------------
+# Python / Backend
+# -------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env.*
+venv/
+env/
+.venv/
+*.sqlite3
+*.db
+*.log
+*.pot
+*.pyc
+
+# VSCode
+.vscode/
+
+# Docker
+docker-compose.override.yml
+**/docker-compose.override.yml
+
+# Pytest cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+htmlcov/
+
+# Migrations
+*/migrations/*.pyc
+*/migrations/__pycache__/
+*/migrations/*.py
+
+# -------------------------
+# Node / Frontend
+# -------------------------
+node_modules/
+.next/
+out/
+dist/
+*.log
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.tsbuildinfo
+
+# VSCode
+.vscode/
+
+# Yarn / NPM
+yarn-error.log
+package-lock.json
+.pnp.*
+.pnpm-debug.log
+
+# -------------------------
+# General / OS
+# -------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.idea/
+*.iml
+*.tmp
+
+# -------------------------
+# Docker Images / Volumes
+# -------------------------
+*.tar
+*.tar.gz
+*.bak
+*.backup

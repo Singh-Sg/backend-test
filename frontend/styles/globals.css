@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for the app */
+.task-priority-low {
+  @apply bg-green-200 text-green-800;
+}
+.task-priority-medium {
+  @apply bg-yellow-200 text-yellow-800;
+}
+.task-priority-high {
+  @apply bg-red-200 text-red-800;
+}
